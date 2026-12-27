@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f9f5">
-<meta name="description" content="Aamir Jamil, senior backend and full-stack AI engineer in Delhi, India. Computer vision for retail, payment APIs, Node.js, TypeScript, React and AWS.">
+<meta property="og:title" content="Aamir Jamil | Retail AI, mobile and backend engineering">
+<meta property="og:image" content="https://aamirjamil25999.github.io/Online-resume/growzai.jpg">
+<meta name="description" content="Aamir Jamil, senior backend and full-stack AI engineer in Delhi, India. Retail computer vision at GrowzAI and full-stack development for SupermarketBrains. Node.js, Python, React and AWS.">
 <title>Aamir Jamil · Senior Backend &amp; Full Stack AI Engineer</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23112824' rx='8'/%3E%3Cpath d='M4 31L15 8H22L11 31ZM15 31L26 8H33L22 31ZM26 31L31 20L36 31Z' fill='%23caf468'/%3E%3C/svg%3E">
 <style>
@@ -61,9 +63,21 @@ h2{font-size:clamp(2.5rem,4.2vw,4.1rem);line-height:1.09;letter-spacing:-.052em}
 .project:first-of-type{margin-top:43px}
 .project:last-of-type{border-bottom:1px solid var(--line)}
 .num{color:var(--accent);margin-top:6px;font-size:.95rem}
-h3{font-size:clamp(1.42rem,2vw,1.9rem);letter-spacing:-.043em;line-height:1.22}
+h3{overflow-wrap:anywhere;font-size:clamp(1.42rem,2vw,1.9rem);letter-spacing:-.043em;line-height:1.22}
 .tag{display:block;margin-top:12px;color:var(--accent)}
 .project p,.bio{font-size:clamp(1.04rem,1.29vw,1.18rem);color:var(--dim);letter-spacing:-.012em;max-width:62ch}
+.preview:not([hidden]){display:flex;flex-direction:column;gap:10px;align-items:flex-end;min-width:0}
+.preview img{display:block;width:100%;max-height:21rem;object-fit:contain;background:#e8eee6;box-shadow:0 3px 8px #11282409;outline:1px solid #11282420;outline-offset:-1px;border-radius:10px;transition:box-shadow .25s}
+.preview span{font-size:.88rem;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:5px}
+.preview:hover span{text-decoration:underline;text-underline-offset:.22em}
+.preview:hover img{box-shadow:0 6px 20px #11282417}
+@media(min-width:871px){
+.project:has(.preview:not([hidden])){grid-template-rows:auto 1fr;row-gap:18px}
+.project:has(.preview:not([hidden])) p{grid-column:2;grid-row:2}
+.preview{grid-column:3;grid-row:1/3;align-self:center}
+}
+@media(max-width:870px){.preview{grid-column:2;margin-top:4px}.project>*{min-width:0}}
+@media(max-width:540px){.preview{grid-column:1/-1}.preview span{font-size:.82rem}}
 #background{background:#e8eee6;padding:clamp(58px,7.4vw,108px) 0}
 .resume{display:grid;grid-template-columns:39% 1fr;gap:9%}
 .bio{margin:25px 0 28px}
@@ -118,7 +132,7 @@ figure{border-radius:12px}.switch{padding:12px 4%;gap:3px}label{font-size:.8rem;
 <section class="wrap hero" aria-label="Introduction">
 <div class="intro">
 <h1><span>Senior Backend</span><span>&amp; Full Stack</span><span>AI Engineer.</span></h1>
-<p>I’m Aamir, a software engineer based in Delhi, India. At Growz, I’m building tools that identify products in shelf photos and help retailers plan where to place them.</p>
+<p>I’m Aamir, a software engineer based in Delhi, India. I’m building tools for GrowzAI that identify products in shelf photos and help retailers plan where to place them.</p>
 <div class="actions">
 <a href="mailto:aamirjamil25999@gmail.com" class="btn primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#letter"/></svg>Email me</a>
 <a class="out" href="https://www.linkedin.com/in/aamir-jamil-4266401b5/">LinkedIn <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -194,15 +208,17 @@ figure{border-radius:12px}.switch{padding:12px 4%;gap:3px}label{font-size:.8rem;
 </section>
 <section id="work" class="wrap">
 <h2>Selected work</h2>
-<article class="project">
+<article class="project" id="growzai">
 <span class="num" aria-hidden="true">01</span>
-<div><h3>Retail computer vision</h3><span class="tag">Growz · AI/ML Engineer</span></div>
-<p>I work on backend services and image recognition for retail shelf scans. An AI module I’m developing generates planograms, the diagrams that map each SKU to its place on a shelf.</p>
+<div><h3>GrowzAI</h3><span class="tag">Growz · AI/ML Engineer · Mobile &amp; Backend</span></div>
+<p>I built a React Native app for field teams to photograph shelves, review uncertain SKU matches and check planogram compliance. The app saves manual audits in SQLite and syncs them when connectivity returns.<br><br>The admin console lets teams review submissions. I’m also developing backend services for image recognition and an AI module that generates shelf layouts.</p>
+<a class="preview" href="./growzai.jpg" target="_blank" rel="noopener" aria-label="Open the full GrowzAI screenshot in a new tab"><img loading="lazy" src="./growzai.jpg" alt="GrowzAI field operations admin console with shelf image uploads and audit submissions"><span>View full screenshot <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </article>
-<article class="project">
+<article class="project" id="supermarketbrains">
 <span class="num" aria-hidden="true">02</span>
-<div><h3>Payment reliability</h3><span class="tag">Yak Technologies LLC</span></div>
-<p>What happens when a customer retries a payment after a timeout? I built idempotent payment APIs, handled gateway webhooks and reconciled transactions across Node.js and NestJS services.</p>
+<div><h3>SupermarketBrains</h3><span class="tag">Yak Technologies LLC · Full stack</span></div>
+<p>At Yak Technologies, I built tools for supermarket teams to draw store layouts, connect racks to planograms and place products using SKU dimensions, shelf load limits and stock levels.<br><br>I connected the React and TypeScript interface to NestJS and MongoDB. The dashboard brings together product imports, billing, invoices and inventory analytics.</p>
+<a class="preview" href="./supermarketbrains.jpg" target="_blank" rel="noopener" aria-label="Open the full SupermarketBrains screenshot in a new tab"><img loading="lazy" src="./supermarketbrains.jpg" alt="SupermarketBrains store dashboard with layout and planogram design, product management and analytics"><span>View full screenshot <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </article>
 <article class="project">
 <span class="num" aria-hidden="true">03</span>
@@ -220,6 +236,7 @@ figure{border-radius:12px}.switch{padding:12px 4%;gap:3px}label{font-size:.8rem;
 <dl>
 <div class="skill"><dt>Backend</dt><dd>Node.js, TypeScript, NestJS, Express, Fastify</dd></div>
 <div class="skill"><dt>AI &amp; Python</dt><dd>Image recognition, SKU detection, FastAPI</dd></div>
+<div class="skill"><dt>Mobile</dt><dd>React Native, Expo, Redux Toolkit, SQLite</dd></div>
 <div class="skill"><dt>Frontend</dt><dd>React, Next.js, Redux, Tailwind CSS</dd></div>
 <div class="skill"><dt>Data</dt><dd>MongoDB, PostgreSQL, MySQL, Redis</dd></div>
 <div class="skill"><dt>DevOps</dt><dd>AWS, Docker, CI/CD, GitHub Actions</dd></div>
@@ -242,5 +259,6 @@ figure{border-radius:12px}.switch{padding:12px 4%;gap:3px}label{font-size:.8rem;
 </div>
 </div>
 </footer>
+
 </body>
 </html>

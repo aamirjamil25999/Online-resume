@@ -72,6 +72,10 @@ h3{overflow-wrap:anywhere;font-size:clamp(1.42rem,2vw,1.9rem);letter-spacing:-.0
 .preview span{font-size:.88rem;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:5px}
 .preview:hover span{text-decoration:underline;text-underline-offset:.22em}
 .preview:hover img{box-shadow:0 6px 20px #11282417}
+.project-links{display:flex;gap:12px 21px;flex-wrap:wrap;margin-top:20px;font-size:.91rem;color:var(--accent);font-weight:600}
+.project-links a{display:inline-flex;align-items:center;gap:.3em;text-decoration:underline;text-underline-offset:.25em}
+.project-links a:hover{color:var(--ink)}
+#interview-planner .preview img{max-height:none}
 @media(min-width:871px){
 .project:has(.preview:not([hidden])){grid-template-rows:auto 1fr;row-gap:18px}
 .project:has(.preview:not([hidden])) p{grid-column:2;grid-row:2}
@@ -226,14 +230,21 @@ figcaption .meta{display:block;margin:0 0 .45em;font-size:.66rem}
 <p>At Yak Technologies, I built tools for supermarket teams to draw store layouts, connect racks to planograms and place products using SKU dimensions, shelf load limits and stock levels.<br><br>I connected the React and TypeScript interface to NestJS and MongoDB. The dashboard brings together product imports, billing, invoices and inventory analytics.</p>
 <a class="preview" href="./supermarketbrains.jpg" target="_blank" rel="noopener" aria-label="Open the full SupermarketBrains screenshot in a new tab"><img loading="lazy" src="./supermarketbrains.jpg" alt="SupermarketBrains store dashboard with layout and planogram design, product management and analytics"><span>View full screenshot <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </article>
-<article class="project" id="optikratos">
+<article class="project" id="interview-planner">
 <span class="num" aria-hidden="true">03</span>
+<div><h3>Interview Planner</h3><span class="tag">Personal project · Full-stack development</span></div>
+<p>I built Interview Planner for students preparing for their first job. They can pick a topic from the Bookshelf, solve a coding problem and practise explaining their approach in a mock interview.<br><br>The platform offers 1,000+ exercises, 55 coding labs and HR practice in English, Hindi and Hinglish. I built it with React, Express and PostgreSQL. JavaScript exercises run in isolated Web Workers using QuickJS and WebAssembly.
+<span class="project-links"><a href="https://interviewplanner.top/learn" target="_blank" rel="noopener">Open Bookshelf <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://interviewplanner.top/" target="_blank" rel="noopener">Visit website <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a><a href="./interview-home.jpg" target="_blank" rel="noopener">Homepage preview</a></span></p>
+<a class="preview" href="./interview-planner.jpg" target="_blank" rel="noopener" aria-label="Open the full Interview Planner Bookshelf screenshot in a new tab"><img loading="lazy" src="./interview-planner.jpg" width="1440" height="875" style="height:auto" alt="Interview Planner Bookshelf with JavaScript, Python and SQL practice books and course filters"><span>View Bookshelf screenshot <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+</article>
+<article class="project" id="optikratos">
+<span class="num" aria-hidden="true">04</span>
 <div><h3>OptiKratos</h3><span class="tag">Synoviq · CRM &amp; campaign analytics</span></div>
 <p>I contributed to backend microservices and automation modules for OptiKratos, a customer messaging platform for WhatsApp, email and SMS.<br><br>My work supported AI agents, CRM workflows and integrations across messaging channels. Teams can automate conversations, manage leads, run campaigns and track engagement in one dashboard.</p>
 <a class="preview" href="./optikratos.jpg" target="_blank" rel="noopener" aria-label="Open the full OptiKratos screenshot in a new tab"><img loading="lazy" src="./optikratos.jpg" alt="OptiKratos, Synoviq’s platform for customer communication and campaign analytics"><span>View full screenshot <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </article>
 <article class="project" id="jangosocial">
-<span class="num" aria-hidden="true">04</span>
+<span class="num" aria-hidden="true">05</span>
 <div><h3>JangoSocial</h3><span class="tag">Synoviq · WhatsApp marketing &amp; support</span></div>
 <p>I integrated the WhatsApp Business API with chatbots and bulk messaging workflows. I built an analytics dashboard so teams could track message delivery, customer responses and campaign ROI.<br><br>I also implemented user roles and connected JangoSocial to Shopify, WooCommerce, HubSpot and Zapier.</p>
 <a class="preview" href="./jangosocial.jpg" target="_blank" rel="noopener" aria-label="Open the full JangoSocial screenshot in a new tab"><img loading="lazy" src="./jangosocial.jpg" alt="JangoSocial, Synoviq’s WhatsApp marketing and customer support platform"><span>View full screenshot <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span></a>

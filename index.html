@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f8f9f5">
 <meta property="og:title" content="Aamir Jamil | Retail AI, mobile and backend engineering">
 <meta property="og:image" content="https://aamirjamil25999.github.io/Online-resume/growzai.jpg">
-<meta name="description" content="Aamir Jamil, senior backend and full-stack AI engineer in Delhi, India. Retail computer vision, store planning and messaging platforms. Node.js, Python, React, AWS and Microsoft Azure.">
+<meta name="description" content="Aamir Jamil, senior backend and full-stack AI engineer in Delhi. RF-DETR object detection, SKU recognition, OpenAI and Anthropic API integration, AWS and Microsoft Azure.">
 <title>Aamir Jamil · Senior Backend &amp; Full Stack AI Engineer</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23112824' rx='8'/%3E%3Cpath d='M4 31L15 8H22L11 31ZM15 31L26 8H33L22 31ZM26 31L31 20L36 31Z' fill='%23caf468'/%3E%3C/svg%3E">
 <style>
@@ -55,8 +55,9 @@ figure:has(#plan:checked) .item{transform:translate(var(--move),0)}
 figure:has(#plan:checked) .box{opacity:0}
 figure:has(#plan:checked) .diagram{opacity:1;transition-delay:.42s}
 figcaption{font-size:.9rem;letter-spacing:-.008em;color:#e1eae4;margin:0 5.4%;min-height:4.8em;padding-top:1em;border-top:1px solid #34504a;line-height:1.35}
-figcaption span:last-child,figure:has(#plan:checked) figcaption span:first-child{display:none}
-figure:has(#plan:checked) figcaption span:last-child{display:inline}
+figure:has(#detect:checked) .scene{--sku-label:0}
+figcaption span{display:none}
+figure:has(#detect:checked) .detect-note,figure:has(#match:checked) .match-note,figure:has(#plan:checked) .plan-note{display:inline}
 #work{border-top:1px solid var(--line);padding:clamp(50px,5.5vw,80px) 0 clamp(65px,7.5vw,120px)}
 h2{font-size:clamp(2.5rem,4.2vw,4.1rem);line-height:1.09;letter-spacing:-.052em}
 .project{display:grid;grid-template-columns:6% 36% 1fr;gap:3%;align-items:start;border-top:1px solid var(--line);padding:36px 0 38px}
@@ -110,6 +111,11 @@ figure{border-radius:12px}.switch{padding:12px 4%;gap:3px}label{font-size:.8rem;
 .skill{display:block;padding:15px 0}dd{margin-top:3px}.footline{align-items:flex-start;gap:28px;flex-direction:column}.email{font-size:5.93vw}
 }
 @media(max-width:375px){.hero .actions{gap:12px;font-size:.82rem}.btn.primary{padding:14px}.meta{font-size:.55rem}label{font-size:.75rem}}
+.switch{display:grid;grid-template-columns:repeat(3,1fr);padding-inline:3%}
+.switch label{text-align:center;padding:.7em .15em;line-height:1.2}
+figcaption{min-height:5.4em;padding-bottom:1.1em}
+figcaption .meta{display:block;margin:0 0 .45em;font-size:.66rem}
+@media(max-width:400px){.switch label{font-size:.73rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.nav .links,.actions,figure,.resume .out,.footline{display:none}.hero,.resume{display:block}.project{break-inside:avoid}footer,#background{background:white}.email,footer,footer p{color:var(--ink)}h1{font-size:3rem}.hero,#work,#background,footer{padding:20px 0}}
 </style>
@@ -132,7 +138,7 @@ figure{border-radius:12px}.switch{padding:12px 4%;gap:3px}label{font-size:.8rem;
 <section class="wrap hero" aria-label="Introduction">
 <div class="intro">
 <h1><span>Senior Backend</span><span>&amp; Full Stack</span><span>AI Engineer.</span></h1>
-<p>I’m Aamir, a software engineer based in Delhi, India. I’m building tools for GrowzAI that identify products in shelf photos and help retailers plan where to place them.</p>
+<p>I’m Aamir, a software engineer in Delhi, India. At Growz, I work on RF-DETR object detection and build tools that help retail teams match products in shelf photos to their catalog.</p>
 <div class="actions">
 <a href="mailto:aamirjamil25999@gmail.com" class="btn primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#letter"/></svg>Email me</a>
 <a class="out" href="https://www.linkedin.com/in/aamir-jamil-4266401b5/">LinkedIn <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -141,9 +147,9 @@ figure{border-radius:12px}.switch{padding:12px 4%;gap:3px}label{font-size:.8rem;
 </div>
 <figure>
 <div class="switch" role="group" aria-label="Retail shelf illustration">
-<input type="radio" id="detect" name="view" checked><label for="detect">SKU detection</label>
+<input type="radio" id="detect" name="view" checked><label for="detect">Detect objects</label>
+<input type="radio" id="match" name="view"><label for="match">Match SKUs</label>
 <input type="radio" id="plan" name="view"><label for="plan">Planogram</label>
-<span class="meta">Illustration</span>
 </div>
 <svg class="scene" viewBox="0 0 560 375" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
@@ -179,12 +185,12 @@ figure{border-radius:12px}.switch{padding:12px 4%;gap:3px}label{font-size:.8rem;
 <rect x="24" width="512" height="10" rx="2" fill="url(#rim)"/><rect x="24" y="10" width="512" height="6" fill="#051a17" opacity=".45"/>
 <path d="M69 3H97M169 3H197M268 3H296M366 3H394M466 3H494" stroke="#dfebe4" stroke-width="3"/>
 </g>
-<g id="outline"><rect x="-36" y="-5" width="72" height="115" stroke="#b9ef70" fill="none" stroke-opacity=".85"/><path d="M-36-5H-5V-22H-36Z" fill="#caf468"/></g>
-<g id="short"><rect x="-36" y="16" width="72" height="94" stroke="#b9ef70" fill="none" stroke-opacity=".85"/><path d="M-36 16H-5V-1H-36Z" fill="#caf468"/></g>
-<g id="labelA" ><use href="#outline"/><text x="-31" y="-9">A1</text></g>
-<g id="labelB" ><use href="#short"/><text x="-31" y="12">B2</text></g>
-<g id="labelC" ><use href="#outline"/><text x="-31" y="-9">C3</text></g>
-<g id="labelD" ><use href="#short"/><text x="-31" y="12">D4</text></g>
+<g id="outline"><rect x="-36" y="-5" width="72" height="115" stroke="#b9ef70" stroke-width="1.7" fill="none"/><path d="M-36-5H-5V-22H-36Z" fill="#caf468" style="opacity:var(--sku-label,1)"/></g>
+<g id="short"><rect x="-36" y="16" width="72" height="94" stroke="#b9ef70" stroke-width="1.7" fill="none"/><path d="M-36 16H-5V-1H-36Z" fill="#caf468" style="opacity:var(--sku-label,1)"/></g>
+<g id="labelA"><use href="#outline"/><text x="-31" y="-9" style="opacity:var(--sku-label,1)">A1</text></g>
+<g id="labelB"><use href="#short"/><text x="-31" y="12" style="opacity:var(--sku-label,1)">B2</text></g>
+<g id="labelC"><use href="#outline"/><text x="-31" y="-9" style="opacity:var(--sku-label,1)">C3</text></g>
+<g id="labelD"><use href="#short"/><text x="-31" y="12" style="opacity:var(--sku-label,1)">D4</text></g>
 </defs>
 <rect width="560" height="375" fill="url(#dots)"/>
 <path d="M15 37V15H37M523 15H545V37M545 338V360H523M37 360H15V338" fill="none" stroke="#8ca69b" stroke-width="2"/>
@@ -203,15 +209,15 @@ figure{border-radius:12px}.switch{padding:12px 4%;gap:3px}label{font-size:.8rem;
 </g>
 <g class="overlay diagram" fill="#caf468" font-family="monospace" font-size="14" text-anchor="middle"><path stroke="#caf468" stroke-width="1.7" fill="none" d="M44 50V38H156M204 38H316V50M344 50V38H406M454 38H516V50M44 219V207H106M154 207H216V219M244 219V207H356M404 207H516V219"/><text x="180" y="43">A1</text><text x="430" y="43">B2</text><text x="130" y="212">C3</text><text x="380" y="212">D4</text></g>
 </svg>
-<figcaption aria-live="polite"><span>Each box marks a product. Matching codes identify the same SKU.</span><span>The planogram groups products by SKU and shows how much shelf space each one gets.</span></figcaption>
+<figcaption aria-live="polite"><strong class="meta">Interactive illustration</strong><span class="detect-note">Each box marks one package. The next step is to identify which product it contains.</span><span class="match-note">Matching codes identify the same SKU. These ten packages represent four products.</span><span class="plan-note">The planogram groups products by SKU and shows how much shelf space each one gets.</span></figcaption>
 </figure>
 </section>
 <section id="work" class="wrap">
 <h2>Selected work</h2>
 <article class="project" id="growzai">
 <span class="num" aria-hidden="true">01</span>
-<div><h3>GrowzAI</h3><span class="tag">Growz · AI/ML Engineer · Mobile &amp; Backend</span></div>
-<p>I built a React Native app for field teams to photograph shelves, review uncertain SKU matches and check planogram compliance. The app saves manual audits in SQLite and syncs them when connectivity returns.<br><br>The admin console lets teams review submissions. I’m also developing backend services for image recognition and an AI module that generates shelf layouts.</p>
+<div><h3>GrowzAI</h3><span class="tag">Growz · AI/ML Engineer · Computer vision</span></div>
+<p>I worked on RF-DETR model training to locate products in shelf photos. I build backend services that match each detection to a SKU. Reviewers can adjust a box and check the product before confirming a match.<br><br>I integrated OpenAI and Anthropic APIs and implemented batch processing for AI requests.<br><br>I built the React Native field app for planogram checks and offline audits with SQLite. I also worked on the admin console and am developing AI-assisted planogram generation.</p>
 <a class="preview" href="./growzai.jpg" target="_blank" rel="noopener" aria-label="Open the full GrowzAI screenshot in a new tab"><img loading="lazy" src="./growzai.jpg" alt="GrowzAI field operations admin console with shelf image uploads and audit submissions"><span>View full screenshot <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </article>
 <article class="project" id="supermarketbrains">
@@ -241,8 +247,9 @@ figure{border-radius:12px}.switch{padding:12px 4%;gap:3px}label{font-size:.8rem;
 <a class="out" href="./Aamir-Jamil-Resume.pdf" download>Download résumé <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg></a>
 </div>
 <dl>
-<div class="skill"><dt>Backend</dt><dd>Node.js, TypeScript, NestJS, Express, Fastify</dd></div>
-<div class="skill"><dt>AI &amp; Python</dt><dd>Image recognition, SKU detection, FastAPI</dd></div>
+<div class="skill"><dt>Backend</dt><dd>Node.js, TypeScript, NestJS, Express, Fastify, Python, FastAPI</dd></div>
+<div class="skill"><dt>Computer vision</dt><dd>RF-DETR model training, object detection, SKU recognition</dd></div>
+<div class="skill"><dt>AI integration</dt><dd>OpenAI API, Anthropic API, batch processing</dd></div>
 <div class="skill"><dt>Mobile</dt><dd>React Native, Expo, Redux Toolkit, SQLite</dd></div>
 <div class="skill"><dt>Frontend</dt><dd>React, Next.js, Redux, Tailwind CSS</dd></div>
 <div class="skill"><dt>Data</dt><dd>MongoDB, PostgreSQL, MySQL, Redis</dd></div>
